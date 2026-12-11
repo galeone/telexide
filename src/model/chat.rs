@@ -169,19 +169,19 @@ pub struct ChatPermissions {
     #[serde(default)]
     pub can_send_messages: bool,
     /// True, if the user is allowed to send audios, documents, photos, videos,
-    /// video notes and voice notes, implies can_send_messages to be true.
+    /// video notes and voice notes, implies `can_send_messages` to be true.
     #[serde(default)]
     pub can_send_media_messages: bool,
-    /// True, if the user is allowed to send polls, implies can_send_messages to
+    /// True, if the user is allowed to send polls, implies `can_send_messages` to
     /// be true.
     #[serde(default)]
     pub can_send_polls: bool,
     /// True, if the user is allowed to send animations, games, stickers and use
-    /// inline bots, implies can_send_media_messages to be true.
+    /// inline bots, implies `can_send_media_messages` to be true.
     #[serde(default)]
     pub can_send_other_messages: bool,
     /// True, if the user is allowed to add web page previews to their messages,
-    /// implies can_send_media_messages to be true.
+    /// implies `can_send_media_messages` to be true.
     #[serde(default)]
     pub can_add_web_page_previews: bool,
     /// True, if the user is allowed to change the chat title, photo and other
@@ -201,7 +201,7 @@ pub struct ChatPermissions {
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct ChatPhoto {
     /// File identifier of small (160x160) chat photo.
-    /// This file_id can be used only for photo download and only for as long as
+    /// This `file_id` can be used only for photo download and only for as long as
     /// the photo is not changed.
     pub small_file_id: String,
     /// Unique file identifier of small (160x160) chat photo, which is supposed
@@ -209,7 +209,7 @@ pub struct ChatPhoto {
     /// download or reuse the file.
     pub small_file_unique_id: String,
     /// File identifier of big (640x640) chat photo.
-    /// This file_id can be used only for photo download and only for as long as
+    /// This `file_id` can be used only for photo download and only for as long as
     /// the photo is not changed.
     pub big_file_id: String,
     /// Unique file identifier of big (640x640) chat photo, which is supposed to

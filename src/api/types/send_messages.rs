@@ -27,7 +27,7 @@ pub struct SendMessage {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parse_mode: Option<ParseMode>,
     /// List of special entities that appear in message text, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub enitites: Option<Vec<MessageEntity>>,
     /// Disables link previews for links in this message
@@ -103,7 +103,7 @@ pub struct ForwardMessage {
     pub chat_id: i64,
     /// Unique identifier for the chat where the original message was sent.
     pub from_chat_id: i64,
-    /// Message identifier in the chat specified in from_chat_id
+    /// Message identifier in the chat specified in `from_chat_id`
     pub message_id: i64,
     /// Sends the message silently. Users will receive a notification with no
     /// sound.
@@ -144,14 +144,14 @@ pub struct CopyMessage {
     pub chat_id: i64,
     /// Unique identifier for the chat where the original message was sent.
     pub from_chat_id: i64,
-    /// Message identifier in the chat specified in from_chat_id
+    /// Message identifier in the chat specified in `from_chat_id`
     pub message_id: i64,
     /// New caption for media, 0-1024 characters after entities parsing. If not
     /// specified, the original caption is kept
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption: Option<String>,
     /// List of special entities that appear in the new caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
     /// Mode for parsing entities in the new caption.
@@ -212,16 +212,16 @@ impl CopyMessage {
 pub struct SendPhoto {
     /// Unique identifier for the target chat
     pub chat_id: i64,
-    /// Photo to send. Pass a file_id as String to send a photo that exists on
+    /// Photo to send. Pass a `file_id` as String to send a photo that exists on
     /// the Telegram servers (recommended), pass an HTTP URL as a String for
     /// Telegram to get a photo from the Internet
     pub photo: InputFile,
-    /// Photo caption (may also be used when resending photos by file_id),
+    /// Photo caption (may also be used when resending photos by `file_id`),
     /// 0-1024 characters after entities parsing
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption: Option<String>,
     /// List of special entities that appear in the new caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
     /// Send Markdown or HTML, if you want Telegram apps to show bold, italic,
@@ -295,7 +295,7 @@ impl SendPhoto {
 pub struct SendAudio {
     /// Unique identifier for the target chat
     pub chat_id: i64,
-    /// Audio to send. Pass a file_id as String to send an audio file that
+    /// Audio to send. Pass a `file_id` as String to send an audio file that
     /// exists on the Telegram servers (recommended), pass an HTTP URL as a
     /// String for Telegram to get an audio file from the Internet
     pub audio: InputFile,
@@ -306,12 +306,12 @@ pub struct SendAudio {
     /// multipart/form-data.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub thumb: Option<InputFile>,
-    /// Audio caption (may also be used when resending audio files by file_id),
+    /// Audio caption (may also be used when resending audio files by `file_id`),
     /// 0-1024 characters after entities parsing
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption: Option<String>,
     /// List of special entities that appear in the new caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
     /// Duration of the audio in seconds
@@ -388,7 +388,7 @@ impl SendAudio {
 pub struct SendDocument {
     /// Unique identifier for the target chat
     pub chat_id: i64,
-    /// Document to send. Pass a file_id as String to send a photo that exists
+    /// Document to send. Pass a `file_id` as String to send a photo that exists
     /// on the Telegram servers (recommended), pass an HTTP URL as a String
     /// for Telegram to get a document from the Internet
     pub document: InputFile,
@@ -399,12 +399,12 @@ pub struct SendDocument {
     /// multipart/form-data.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub thumb: Option<InputFile>,
-    /// Document caption (may also be used when resending documents by file_id),
+    /// Document caption (may also be used when resending documents by `file_id`),
     /// 0-1024 characters after entities parsing
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption: Option<String>,
     /// List of special entities that appear in the new caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
     /// Send Markdown or HTML, if you want Telegram apps to show bold, italic,
@@ -471,7 +471,7 @@ impl SendDocument {
 pub struct SendVideo {
     /// Unique identifier for the target chat
     pub chat_id: i64,
-    /// Video to send. Pass a file_id as String to send an video file that
+    /// Video to send. Pass a `file_id` as String to send an video file that
     /// exists on the Telegram servers (recommended), pass an HTTP URL as a
     /// String for Telegram to get an video file from the Internet
     pub video: InputFile,
@@ -482,12 +482,12 @@ pub struct SendVideo {
     /// multipart/form-data.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub thumb: Option<InputFile>,
-    /// Video caption (may also be used when resending video files by file_id),
+    /// Video caption (may also be used when resending video files by `file_id`),
     /// 0-1024 characters after entities parsing
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption: Option<String>,
     /// List of special entities that appear in the new caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
     /// Duration of the video in seconds
@@ -578,7 +578,7 @@ impl SendVideo {
 pub struct SendAnimation {
     /// Unique identifier for the target chat
     pub chat_id: i64,
-    /// Animation to send. Pass a file_id as String to send an animation file
+    /// Animation to send. Pass a `file_id` as String to send an animation file
     /// that exists on the Telegram servers (recommended), pass an HTTP URL
     /// as a String for Telegram to get an animation file from the Internet
     pub animation: InputFile,
@@ -590,11 +590,11 @@ pub struct SendAnimation {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub thumb: Option<InputFile>,
     /// Animation caption (may also be used when resending animation files by
-    /// file_id), 0-1024 characters after entities parsing
+    /// `file_id`), 0-1024 characters after entities parsing
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption: Option<String>,
     /// List of special entities that appear in the new caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
     /// Duration of the animation in seconds
@@ -681,16 +681,16 @@ impl SendAnimation {
 pub struct SendVoice {
     /// Unique identifier for the target chat
     pub chat_id: i64,
-    /// Voice to send. Pass a file_id as String to send an voice file that
+    /// Voice to send. Pass a `file_id` as String to send an voice file that
     /// exists on the Telegram servers (recommended), pass an HTTP URL as a
     /// String for Telegram to get an voice file from the Internet
     pub voice: InputFile,
-    /// Voice caption (may also be used when resending video files by file_id),
+    /// Voice caption (may also be used when resending video files by `file_id`),
     /// 0-1024 characters after entities parsing
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption: Option<String>,
     /// List of special entities that appear in the new caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
     /// Duration of the voice message in seconds
@@ -755,9 +755,9 @@ impl SendVoice {
 pub struct SendVideoNote {
     /// Unique identifier for the target chat
     pub chat_id: i64,
-    /// VideoNote to send. Pass a file_id as String to send an video_note file
+    /// `VideoNote` to send. Pass a `file_id` as String to send an `video_note` file
     /// that exists on the Telegram servers (recommended), pass an HTTP URL
-    /// as a String for Telegram to get an video_note file from the Internet
+    /// as a String for Telegram to get an `video_note` file from the Internet
     pub video_note: InputFile,
     /// Thumbnail of the file sent; can be ignored if thumbnail generation for
     /// the file is supported server-side. The thumbnail should be in JPEG
@@ -911,8 +911,8 @@ pub struct SendVenue {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub foursquare_id: Option<String>,
     /// Foursquare type of the venue, if known.
-    /// (For example, “arts_entertainment/default”,
-    /// “arts_entertainment/aquarium” or “food/icecream”.)
+    /// (For example, “`arts_entertainment/default`”,
+    /// “`arts_entertainment/aquarium`” or “food/icecream”.)
     #[serde(skip_serializing_if = "Option::is_none")]
     pub foursquare_type: Option<String>,
     /// Sends the message silently. Users will receive a notification with no
@@ -998,16 +998,16 @@ pub struct SendPoll {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub explanation_parse_mode: Option<ParseMode>,
     /// List of special entities that appear in the poll explanation, which can
-    /// be specified instead of parse_mode
+    /// be specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub explanation_enitites: Option<Vec<MessageEntity>>,
     /// Amount of time in seconds the poll will be active after creation, 5-600.
-    /// Can't be used together with close_date.
+    /// Can't be used together with `close_date`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub open_period: Option<i64>,
     /// Point in time (Unix timestamp) when the poll will be automatically
     /// closed. Must be at least 5 and no more than 600 seconds in the future.
-    /// Can't be used together with open_period.
+    /// Can't be used together with `open_period`.
     #[serde(with = "unix_date_formatting::optional")]
     pub close_date: Option<DateTime<Utc>>,
     /// Pass True, if the poll needs to be immediately closed.

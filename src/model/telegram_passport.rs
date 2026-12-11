@@ -39,44 +39,44 @@ pub struct EncryptedPassportElement {
     /// Element type.
     pub element_type: TelegramPassportElement,
     /// Base64-encoded encrypted Telegram Passport element data provided by the
-    /// user, available for “personal_details”, “passport”,
-    /// “driver_license”, “identity_card”, “internal_passport” and “address”
+    /// user, available for “`personal_details`”, “passport”,
+    /// “`driver_license`”, “`identity_card`”, “`internal_passport`” and “address”
     /// types. Can be decrypted and verified using the accompanying
-    /// [EncryptedCredentials].
+    /// [`EncryptedCredentials`].
     pub data: Option<String>,
-    /// User's verified phone number, available only for “phone_number” type
+    /// User's verified phone number, available only for “`phone_number`” type
     pub phone_number: Option<String>,
     /// Array of encrypted files with documents provided by the user, available
-    /// for “utility_bill”, “bank_statement”, “rental_agreement”,
-    /// “passport_registration” and “temporary_registration” types.
+    /// for “`utility_bill`”, “`bank_statement`”, “`rental_agreement`”,
+    /// “`passport_registration`” and “`temporary_registration`” types.
     /// Files can be decrypted and verified using the accompanying
-    /// [EncryptedCredentials].
+    /// [`EncryptedCredentials`].
     pub files: Vec<PassportFile>,
     /// Encrypted file with the front side of the document, provided by the
-    /// user. Available for “passport”, “driver_license”, “identity_card”
-    /// and “internal_passport”. The file can be decrypted and verified
-    /// using the accompanying [EncryptedCredentials].
+    /// user. Available for “passport”, “`driver_license`”, “`identity_card`”
+    /// and “`internal_passport`”. The file can be decrypted and verified
+    /// using the accompanying [`EncryptedCredentials`].
     pub front_side: PassportFile,
     /// Encrypted file with the reverse side of the document, provided by the
-    /// user. Available for “driver_license” and “identity_card”.
+    /// user. Available for “`driver_license`” and “`identity_card`”.
     /// The file can be decrypted and verified using the accompanying
-    /// [EncryptedCredentials].
+    /// [`EncryptedCredentials`].
     pub reverse_side: PassportFile,
     /// Encrypted file with the selfie of the user holding a document, provided
-    /// by the user; available for “passport”, “driver_license”,
-    /// “identity_card” and “internal_passport”. The file can be decrypted
-    /// and verified using the accompanying [EncryptedCredentials].
+    /// by the user; available for “passport”, “`driver_license`”,
+    /// “`identity_card`” and “`internal_passport`”. The file can be decrypted
+    /// and verified using the accompanying [`EncryptedCredentials`].
     pub selfie: PassportFile,
     /// Array of encrypted files with translated versions of documents provided
     /// by the user. Available if requested for “passport”,
-    /// “driver_license”, “identity_card”, “internal_passport”,
-    /// "utility_bill”, “bank_statement”, “rental_agreement”,
-    /// “passport_registration” and “temporary_registration” types.
+    /// “`driver_license`”, “`identity_card`”, “`internal_passport`”,
+    /// "`utility_bill`”, “`bank_statement`”, “`rental_agreement`”,
+    /// “`passport_registration`” and “`temporary_registration`” types.
     /// Files can be decrypted and verified using the accompanying
-    /// [EncryptedCredentials].
+    /// [`EncryptedCredentials`].
     pub translation: Vec<PassportFile>,
     /// Base64-encoded element hash for using in
-    /// [PassportElementErrorUnspecified]
+    /// [`PassportElementErrorUnspecified`]
     ///
     /// [PassportElementErrorUnspecified]:
     /// ../api/types/struct.PassportElementErrorUnspecified.html
@@ -91,7 +91,7 @@ pub struct EncryptedPassportElement {
 pub struct EncryptedCredentials {
     /// Base64-encoded encrypted JSON-serialized data with unique user's
     /// payload, data hashes and secrets required for
-    /// [EncryptedPassportElement] decryption and authentication
+    /// [`EncryptedPassportElement`] decryption and authentication
     pub data: String,
     /// Base64-encoded data hash for data authentication
     pub hash: String,

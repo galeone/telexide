@@ -185,7 +185,7 @@ pub enum MessageContent {
     },
     PinnedMessage {
         /// Specified message was pinned. Note that the Message object in this
-        /// field will not contain further reply_to_message fields even
+        /// field will not contain further `reply_to_message` fields even
         /// if it is itself a reply.
         content: Box<Message>,
     },
@@ -230,13 +230,13 @@ pub enum MessageContent {
     /// Service message: the supergroup has been created.
     /// This field can‘t be received in a message coming through updates,
     /// because bot can’t be a member of a supergroup when it is created.
-    /// It can only be found in reply_to_message if someone replies to a very
+    /// It can only be found in `reply_to_message` if someone replies to a very
     /// first message in a directly created supergroup.
     SupergroupChatCreated,
     /// Service message: the channel has been created.
     /// This field can‘t be received in a message coming through updates,
     /// because bot can’t be a member of a channel when it is created.
-    /// It can only be found in reply_to_message if someone replies to the very
+    /// It can only be found in `reply_to_message` if someone replies to the very
     /// first message in a channel.
     ChannelChatCreated,
     /// Received a message with an unknown content
@@ -500,7 +500,7 @@ impl From<Message> for RawMessage {
                 ret.text = Some(content);
                 ret.entities = Some(entities);
                 ret
-            }
+            },
             MessageContent::Audio {
                 content,
                 caption,
@@ -510,7 +510,7 @@ impl From<Message> for RawMessage {
                 ret.caption = caption;
                 ret.caption_entities = caption_entities;
                 ret
-            }
+            },
             MessageContent::Document {
                 content,
                 caption,
@@ -520,7 +520,7 @@ impl From<Message> for RawMessage {
                 ret.caption = caption;
                 ret.caption_entities = caption_entities;
                 ret
-            }
+            },
             MessageContent::Animation {
                 content,
                 caption,
@@ -530,7 +530,7 @@ impl From<Message> for RawMessage {
                 ret.caption = caption;
                 ret.caption_entities = caption_entities;
                 ret
-            }
+            },
             MessageContent::Voice {
                 content,
                 caption,
@@ -540,7 +540,7 @@ impl From<Message> for RawMessage {
                 ret.caption = caption;
                 ret.caption_entities = caption_entities;
                 ret
-            }
+            },
             MessageContent::Video {
                 content,
                 caption,
@@ -552,7 +552,7 @@ impl From<Message> for RawMessage {
                 ret.caption_entities = caption_entities;
                 ret.media_group_id = media_group_id;
                 ret
-            }
+            },
             MessageContent::Photo {
                 content,
                 caption,
@@ -564,115 +564,115 @@ impl From<Message> for RawMessage {
                 ret.caption_entities = caption_entities;
                 ret.media_group_id = media_group_id;
                 ret
-            }
+            },
             MessageContent::Game { content } => {
                 ret.game = Some(content);
                 ret
-            }
+            },
             MessageContent::Sticker { content } => {
                 ret.sticker = Some(content);
                 ret
-            }
+            },
             MessageContent::VideoNote { content } => {
                 ret.video_note = Some(content);
                 ret
-            }
+            },
             MessageContent::Contact { content } => {
                 ret.contact = Some(content);
                 ret
-            }
+            },
             MessageContent::Location { content } => {
                 ret.location = Some(content);
                 ret
-            }
+            },
             MessageContent::Venue { content } => {
                 ret.venue = Some(content);
                 ret
-            }
+            },
             MessageContent::Poll { content } => {
                 ret.poll = Some(content);
                 ret
-            }
+            },
             MessageContent::Dice { content } => {
                 ret.dice = Some(content);
                 ret
-            }
+            },
             MessageContent::NewChatMembers { content } => {
                 ret.new_chat_members = Some(content);
                 ret
-            }
+            },
             MessageContent::LeftChatMember { content } => {
                 ret.left_chat_member = Some(content);
                 ret
-            }
+            },
             MessageContent::NewChatTitle { content } => {
                 ret.new_chat_title = Some(content);
                 ret
-            }
+            },
             MessageContent::NewChatPhoto { content } => {
                 ret.new_chat_photo = Some(content);
                 ret
-            }
+            },
             MessageContent::MessageAutoDeleteTimerChanged { content } => {
                 ret.message_auto_delete_timer_changed = Some(content);
                 ret
-            }
+            },
             MessageContent::MigrateToChatID { content } => {
                 ret.migrate_to_chat_id = Some(content);
                 ret
-            }
+            },
             MessageContent::MigrateFromChatID { content } => {
                 ret.migrate_from_chat_id = Some(content);
                 ret
-            }
+            },
             MessageContent::Invoice { content } => {
                 ret.invoice = Some(content);
                 ret
-            }
+            },
             MessageContent::SuccessfulPayment { content } => {
                 ret.successful_payment = Some(content);
                 ret
-            }
+            },
             MessageContent::PinnedMessage { content } => {
                 ret.pinned_message = Some(Box::new((*content).into()));
                 ret
-            }
+            },
             MessageContent::ProximityAlertTriggered { content } => {
                 ret.proximity_alert_triggered = Some(content);
                 ret
-            }
+            },
             MessageContent::VoiceChatScheduled { content } => {
                 ret.voice_chat_scheduled = Some(content);
                 ret
-            }
+            },
             MessageContent::VoiceChatStarted { content } => {
                 ret.voice_chat_started = Some(content);
                 ret
-            }
+            },
             MessageContent::VoiceChatEnded { content } => {
                 ret.voice_chat_ended = Some(content);
                 ret
-            }
+            },
             MessageContent::VoiceChatParticipantsInvited { content } => {
                 ret.voice_chat_participants_invited = Some(content);
                 ret
-            }
+            },
             MessageContent::DeleteChatPhoto => {
                 ret.delete_chat_photo = true;
                 ret
-            }
+            },
             MessageContent::GroupChatCreated => {
                 ret.group_chat_created = true;
                 ret
-            }
+            },
             MessageContent::SupergroupChatCreated => {
                 ret.supergroup_chat_created = true;
                 ret
-            }
+            },
             MessageContent::ChannelChatCreated => {
                 ret.channel_chat_created = true;
                 ret
-            }
+            },
             MessageContent::Unknown => ret,
         }
     }

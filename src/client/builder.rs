@@ -106,6 +106,9 @@ impl ClientBuilder {
 
     /// Creates the [`Client`] object from the settings set in the
     /// [`ClientBuilder`] object
+    ///
+    /// # Panics
+    /// Panics if no token has been set (and no custom API client is used).
     pub fn build(&mut self) -> Client {
         if self.framework.is_some() && !self.allowed_updates.contains(&UpdateType::Message) {
             self.allowed_updates.push(UpdateType::Message);

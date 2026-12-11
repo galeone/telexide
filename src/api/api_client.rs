@@ -170,8 +170,8 @@ impl API for APIClient {
             )
             .header("accept", "application/json");
 
-        if data.is_some() {
-            files.append(&mut data.expect("no data").as_form_data()?);
+        if let Some(data) = data {
+            files.append(&mut data.as_form_data()?);
         }
 
         let bytes = encode_multipart_form_data(&files)?;

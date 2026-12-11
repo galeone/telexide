@@ -28,7 +28,7 @@ pub struct SendInvoice {
     pub max_tip_amount: Option<i64>,
     /// A vec of suggested amounts of tips in the smallest units of the currency (integer, not
     /// float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts
-    /// must be positive, passed in a strictly increased order and must not exceed max_tip_amount.
+    /// must be positive, passed in a strictly increased order and must not exceed `max_tip_amount`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub suggested_tip_amounts: Option<Vec<i64>>,
     /// Unique deep-linking parameter. If left empty, forwarded copies of the sent message will

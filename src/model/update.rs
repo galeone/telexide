@@ -58,8 +58,8 @@ pub enum UpdateContent {
     /// the user.
     MyChatMember(ChatMemberUpdated),
     /// A chat member's status was updated in a chat. The bot must be an
-    /// administrator in the chat and must explicitly specify “chat_member”
-    /// in the list of allowed_updates to receive these updates.
+    /// administrator in the chat and must explicitly specify “`chat_member`”
+    /// in the list of `allowed_updates` to receive these updates.
     ChatMember(ChatMemberUpdated),
     /// An unknown update content
     Unknown,
@@ -119,55 +119,55 @@ impl From<Update> for RawUpdate {
             UpdateContent::Message(c) => {
                 ret.message = Some(c.into());
                 ret
-            }
+            },
             UpdateContent::EditedMessage(c) => {
                 ret.edited_message = Some(c.into());
                 ret
-            }
+            },
             UpdateContent::ChannelPost(c) => {
                 ret.channel_post = Some(c.into());
                 ret
-            }
+            },
             UpdateContent::EditedChannelPost(c) => {
                 ret.edited_channel_post = Some(c.into());
                 ret
-            }
+            },
             UpdateContent::InlineQuery(c) => {
                 ret.inline_query = Some(c);
                 ret
-            }
+            },
             UpdateContent::ChosenInlineResult(c) => {
                 ret.chosen_inline_result = Some(c);
                 ret
-            }
+            },
             UpdateContent::CallbackQuery(c) => {
                 ret.callback_query = Some(c);
                 ret
-            }
+            },
             UpdateContent::ShippingQuery(c) => {
                 ret.shipping_query = Some(c);
                 ret
-            }
+            },
             UpdateContent::PreCheckoutQuery(c) => {
                 ret.pre_checkout_query = Some(c);
                 ret
-            }
+            },
             UpdateContent::Poll(c) => {
                 ret.poll = Some(c);
                 ret
-            }
+            },
             UpdateContent::PollAnswer(c) => {
                 ret.poll_answer = Some(c);
                 ret
-            }
+            },
             UpdateContent::MyChatMember(c) => {
                 ret.my_chat_member = Some(c);
                 ret
-            }
+            },
             UpdateContent::ChatMember(c) => {
                 ret.chat_member = Some(c);
                 ret
-            }
+            },
             UpdateContent::Unknown => ret,
         }
     }

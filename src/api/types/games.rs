@@ -41,15 +41,15 @@ pub struct SetGameScore {
     /// Pass True, if the game message should not be automatically edited to
     /// include the current scoreboard
     pub disable_edit_message: bool,
-    /// Required if inline_message_id is not specified. Unique identifier for
+    /// Required if `inline_message_id` is not specified. Unique identifier for
     /// the target chat
     #[serde(skip_serializing_if = "Option::is_none")]
     pub chat_id: Option<i64>,
-    /// Required if inline_message_id is not specified. Identifier of the sent
+    /// Required if `inline_message_id` is not specified. Identifier of the sent
     /// message
     #[serde(skip_serializing_if = "Option::is_none")]
     pub message_id: Option<i64>,
-    /// Required if chat_id and message_id are not specified. Identifier of the
+    /// Required if `chat_id` and `message_id` are not specified. Identifier of the
     /// inline message
     #[serde(skip_serializing_if = "Option::is_none")]
     pub inline_message_id: Option<String>,
@@ -64,15 +64,15 @@ pub struct SetGameScore {
 pub struct GetGameHighScores {
     /// Target user id
     pub user_id: i64,
-    /// Required if inline_message_id is not specified. Unique identifier for
+    /// Required if `inline_message_id` is not specified. Unique identifier for
     /// the target chat
     #[serde(skip_serializing_if = "Option::is_none")]
     pub chat_id: Option<i64>,
-    /// Required if inline_message_id is not specified. Identifier of the sent
+    /// Required if `inline_message_id` is not specified. Identifier of the sent
     /// message
     #[serde(skip_serializing_if = "Option::is_none")]
     pub message_id: Option<i64>,
-    /// Required if chat_id and message_id are not specified. Identifier of the
+    /// Required if `chat_id` and `message_id` are not specified. Identifier of the
     /// inline message
     #[serde(skip_serializing_if = "Option::is_none")]
     pub inline_message_id: Option<String>,
