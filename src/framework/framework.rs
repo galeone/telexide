@@ -27,8 +27,7 @@ impl Framework {
             for entity in entities {
                 if let MessageEntity::BotCommand(ref t) = entity {
                     let t = t.get_text(content);
-                    return t == format!("/{name}")
-                        || t == format!("/{}@{}", name, &self.bot_name);
+                    return t == format!("/{name}") || t == format!("/{}@{}", name, self.bot_name);
                 }
             }
         }
@@ -46,16 +45,11 @@ impl Framework {
                     debug!("calling command {}", &command_name);
 
                     tokio::spawn(async move {
-                        let res = c(ctx, msg).await;
-                        if res.is_err() {
-                            warn!(
-                                "command {} returned error: {}",
-                                &command_name,
-                                res.unwrap_err().0
-                            );
+                        if let Err(err) = c(ctx, msg).await {
+                            warn!("command {} returned error: {}", &command_name, err.0);
                         }
                     });
-                }
+                },
                 CommandTypes::Default(_) => (),
             }
         }

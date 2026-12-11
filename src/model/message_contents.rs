@@ -210,8 +210,8 @@ pub struct Venue {
     /// Foursquare identifier of the venue
     pub foursquare_id: Option<String>,
     /// Foursquare type of the venue.
-    /// (For example, “arts_entertainment/default”,
-    /// “arts_entertainment/aquarium” or “food/icecream”.)
+    /// (For example, “`arts_entertainment/default`”,
+    /// “`arts_entertainment/aquarium`” or “food/icecream”.)
     pub foursquare_type: Option<String>,
     /// Google Places identifier of the venue
     pub google_place_id: Option<String>,

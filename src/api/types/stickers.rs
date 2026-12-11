@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 pub struct SendSticker {
     /// Unique identifier for the target chat
     pub chat_id: i64,
-    /// Sticker to send. Pass a file_id as String to send a file that exists on
+    /// Sticker to send. Pass a `file_id` as String to send a file that exists on
     /// the Telegram servers (recommended), pass an HTTP URL as a String for
     /// Telegram to get a .WEBP file from the Internet, or upload a new one
     pub sticker: InputFile,
@@ -64,14 +64,14 @@ pub struct CreateNewStickerSet {
     /// Short name of sticker set, to be used in t.me/addstickers/ URLs (e.g.,
     /// animals). Can contain only english letters, digits and underscores.
     /// Must begin with a letter, can't contain consecutive underscores and
-    /// must end in “_by_<bot username>”. <bot_username> is case
+    /// must end in “_by_<bot username>”. <`bot_username`> is case
     /// insensitive. 1-64 characters.
     pub name: String,
     /// Sticker set title, 1-64 characters
     pub title: String,
     /// PNG image with the sticker, must be up to 512 kilobytes in size,
     /// dimensions must not exceed 512px, and either width or height must be
-    /// exactly 512px. Pass a file_id as a String to send a file that
+    /// exactly 512px. Pass a `file_id` as a String to send a file that
     /// already exists on the Telegram servers, ass an HTTP URL as a String
     /// for Telegram to get a file from the Internet, or upload a new one
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -102,7 +102,7 @@ pub struct AddStickerToSet {
     pub name: String,
     /// PNG image with the sticker, must be up to 512 kilobytes in size,
     /// dimensions must not exceed 512px, and either width or height must be
-    /// exactly 512px. Pass a file_id as a String to send a file that
+    /// exactly 512px. Pass a `file_id` as a String to send a file that
     /// already exists on the Telegram servers, ass an HTTP URL as a String
     /// for Telegram to get a file from the Internet, or upload a new one
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -156,7 +156,7 @@ pub struct SetStickerSetThumb {
     /// A PNG image with the thumbnail, must be up to 128 kilobytes in size and
     /// have width and height exactly 100px, or a TGS animation with the
     /// thumbnail up to 32 kilobytes in size; see <https://core.telegram.org/animated_stickers#technical-requirements> for animated sticker technical requirements.
-    /// Pass a file_id as a String to send a file that already exists on the
+    /// Pass a `file_id` as a String to send a file that already exists on the
     /// Telegram servers, pass an HTTP URL as a String for Telegram to get a
     /// file from the Internet, or upload a new one. Animated sticker set
     /// thumbnail can't be uploaded via HTTP URL.

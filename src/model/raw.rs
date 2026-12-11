@@ -204,7 +204,7 @@ pub struct RawUpdate {
     /// the user.
     pub my_chat_member: Option<ChatMemberUpdated>,
     /// A chat member's status was updated in a chat. The bot must be an
-    /// administrator in the chat and must explicitly specify “chat_member”
-    /// in the list of allowed_updates to receive these updates.
+    /// administrator in the chat and must explicitly specify “`chat_member`”
+    /// in the list of `allowed_updates` to receive these updates.
     pub chat_member: Option<ChatMemberUpdated>,
 }

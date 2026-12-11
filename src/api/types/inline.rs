@@ -28,15 +28,15 @@ pub struct AnswerInlineQuery {
     pub next_offset: Option<String>,
     /// If passed, clients will display a button with specified text that
     /// switches the user to a private chat with the bot and sends the bot a
-    /// start message with the parameter switch_pm_parameter
+    /// start message with the parameter `switch_pm_parameter`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub switch_pm_text: Option<String>,
     /// [Deep-linking](https://core.telegram.org/bots#deep-linking) parameter for the /start message sent to the bot when user presses the switch button.
     /// 1-64 characters, only A-Z, a-z, 0-9, _ and - are allowed.
     ///
-    /// Example: An inline bot that sends YouTube videos can ask the user to
-    /// connect the bot to their YouTube account to adapt search results
-    /// accordingly. To do this, it displays a ‘Connect your YouTube
+    /// Example: An inline bot that sends `YouTube` videos can ask the user to
+    /// connect the bot to their `YouTube` account to adapt search results
+    /// accordingly. To do this, it displays a ‘Connect your `YouTube`
     /// account’ button above the results, or even before showing any.
     /// The user presses the button, switches to a private chat with the bot
     /// and, in doing so, passes a start parameter that instructs the bot to
@@ -152,7 +152,7 @@ pub struct InlineQueryResultPhoto {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parse_mode: Option<ParseMode>,
     /// List of special entities that appear in the caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
 }
@@ -200,7 +200,7 @@ pub struct InlineQueryResultGif {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parse_mode: Option<ParseMode>,
     /// List of special entities that appear in the caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
 }
@@ -249,7 +249,7 @@ pub struct InlineQueryResultMpeg4Gif {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parse_mode: Option<ParseMode>,
     /// List of special entities that appear in the caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
 }
@@ -297,7 +297,7 @@ pub struct InlineQueryResultVideo {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parse_mode: Option<ParseMode>,
     /// List of special entities that appear in the caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
 }
@@ -334,7 +334,7 @@ pub struct InlineQueryResultAudio {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reply_markup: Option<InlineKeyboardMarkup>,
     /// List of special entities that appear in the caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
 }
@@ -369,7 +369,7 @@ pub struct InlineQueryResultVoice {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reply_markup: Option<InlineKeyboardMarkup>,
     /// List of special entities that appear in the caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
 }
@@ -404,7 +404,7 @@ pub struct InlineQueryResultDocument {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parse_mode: Option<ParseMode>,
     /// List of special entities that appear in the caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
     /// Content of the message to be sent instead of the document
@@ -489,8 +489,8 @@ pub struct InlineQueryResultVenue {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub foursquare_id: Option<String>,
     /// Foursquare type of the venue, if known.
-    /// (For example, “arts_entertainment/default”,
-    /// “arts_entertainment/aquarium” or “food/icecream”.)
+    /// (For example, “`arts_entertainment/default`”,
+    /// “`arts_entertainment/aquarium`” or “food/icecream”.)
     #[serde(skip_serializing_if = "Option::is_none")]
     pub foursquare_type: Option<String>,
     /// Google Places identifier of the venue
@@ -633,8 +633,8 @@ pub struct InputVenueMessageContent {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub foursquare_id: Option<String>,
     /// Foursquare type of the venue, if known.
-    /// (For example, “arts_entertainment/default”,
-    /// “arts_entertainment/aquarium” or “food/icecream”.)
+    /// (For example, “`arts_entertainment/default`”,
+    /// “`arts_entertainment/aquarium`” or “food/icecream”.)
     #[serde(skip_serializing_if = "Option::is_none")]
     pub foursquare_type: Option<String>,
     /// Google Places identifier of the venue
@@ -690,7 +690,7 @@ pub struct InputInvoiceMessageContent {
     pub max_tip_amount: Option<i64>,
     /// A vec of suggested amounts of tips in the smallest units of the currency (integer, not
     /// float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts
-    /// must be positive, passed in a strictly increased order and must not exceed max_tip_amount.
+    /// must be positive, passed in a strictly increased order and must not exceed `max_tip_amount`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub suggested_tip_amounts: Option<Vec<i64>>,
     /// A JSON-serialized object for data about the invoice, which will be shared with the payment provider. A

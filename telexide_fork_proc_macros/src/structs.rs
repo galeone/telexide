@@ -7,6 +7,7 @@ use syn::{braced, Attribute, Block, FnArg, Ident, ReturnType, Stmt, Token, Type,
 #[derive(Debug)]
 pub struct ListenerFunc {
     /// `#[...]`-style attributes.
+    #[allow(dead_code)] // parsed, but not used (yet) by the code generation
     pub attributes: Vec<Attribute>,
     /// Populated by `#[cfg(...)]` type attributes.
     pub cooked: Vec<Attribute>,
@@ -78,6 +79,7 @@ impl ToTokens for ListenerFunc {
 #[derive(Debug)]
 pub struct CommandFunc {
     /// `#[...]`-style attributes.
+    #[allow(dead_code)] // parsed, but not used (yet) by the code generation
     pub attributes: Vec<Attribute>,
     /// Populated by `#[cfg(...)]` type attributes.
     pub cooked: Vec<Attribute>,

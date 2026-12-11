@@ -64,7 +64,7 @@ pub struct Client {
     /// through the future and be accessible through other contexts. This is
     /// useful for anything that should "live" through the program: counters,
     /// database connections, custom user caches, etc.
-    /// Therefore this ShareMap requires all types it will contain to be Send +
+    /// Therefore this `ShareMap` requires all types it will contain to be Send +
     /// Sync.
     ///
     /// When using a [`Context`], this data will be available as
@@ -148,7 +148,7 @@ impl Client {
             match poll {
                 Ok(update) => {
                     self.fire_handlers(update);
-                }
+                },
                 Err(err) => return Err(err),
             }
         }
@@ -186,7 +186,7 @@ impl Client {
             match u {
                 Ok(update) => {
                     self.fire_handlers(update);
-                }
+                },
                 Err(err) => return Err(err),
             }
         }

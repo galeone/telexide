@@ -70,15 +70,14 @@ async fn handle_req(
         (&Method::POST, path) if path == payload.path => {
             let result = handle_update(payload, req).await;
 
-            if result.is_err() {
-                *response.status_mut() = StatusCode::INTERNAL_SERVER_ERROR;
-            } else {
-                response = result.unwrap();
+            match result {
+                Ok(res) => response = res,
+                Err(_) => *response.status_mut() = StatusCode::INTERNAL_SERVER_ERROR,
             }
-        }
+        },
         _ => {
             *response.status_mut() = StatusCode::NOT_FOUND;
-        }
+        },
     }
 
     Ok(response)
@@ -145,7 +144,7 @@ impl WebhookOptions {
 
     /// Sets the path of the webhook
     pub fn set_path(&mut self, path: &str) -> &mut Self {
-        self.path = path.to_owned();
+        path.clone_into(&mut self.path);
         self
     }
 

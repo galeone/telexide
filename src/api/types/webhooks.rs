@@ -23,7 +23,7 @@ pub struct SetWebhook {
     /// List of the update types you want your bot to receive.
     ///
     /// Please note that this parameter doesn't affect updates created before
-    /// the call to the set_webhook, so unwanted updates may be received for
+    /// the call to the `set_webhook`, so unwanted updates may be received for
     /// a short period of time.
     pub allowed_updates: Option<Vec<UpdateType>>,
     /// The fixed IP address which will be used to send webhook requests instead

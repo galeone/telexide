@@ -21,7 +21,7 @@ pub enum InputMedia {
 /// Represents a photo to be sent.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct InputMediaPhoto {
-    /// File to send. Pass a file_id to send a file that exists on the Telegram
+    /// File to send. Pass a `file_id` to send a file that exists on the Telegram
     /// servers (recommended), pass an HTTP URL for Telegram to get a file
     /// from the Internet
     pub media: InputFile,
@@ -34,14 +34,14 @@ pub struct InputMediaPhoto {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parse_mode: Option<ParseMode>,
     /// List of special entities that appear in the caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct InputMediaVideo {
-    /// File to send. Pass a file_id to send a file that exists on the Telegram
+    /// File to send. Pass a `file_id` to send a file that exists on the Telegram
     /// servers (recommended), pass an HTTP URL for Telegram to get a file
     /// from the Internet
     pub media: InputFile,
@@ -54,7 +54,7 @@ pub struct InputMediaVideo {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parse_mode: Option<ParseMode>,
     /// List of special entities that appear in the caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
     /// Duration of the video in seconds
@@ -74,7 +74,7 @@ pub struct InputMediaVideo {
 /// to be sent.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct InputMediaAnimation {
-    /// File to send. Pass a file_id to send a file that exists on the Telegram
+    /// File to send. Pass a `file_id` to send a file that exists on the Telegram
     /// servers (recommended), pass an HTTP URL for Telegram to get a file
     /// from the Internet
     pub media: InputFile,
@@ -87,7 +87,7 @@ pub struct InputMediaAnimation {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parse_mode: Option<ParseMode>,
     /// List of special entities that appear in the caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
     /// Duration of the animation in seconds
@@ -104,7 +104,7 @@ pub struct InputMediaAnimation {
 /// Represents an audio file to be treated as music to be sent.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct InputMediaAudio {
-    /// File to send. Pass a file_id to send a file that exists on the Telegram
+    /// File to send. Pass a `file_id` to send a file that exists on the Telegram
     /// servers (recommended), pass an HTTP URL for Telegram to get a file
     /// from the Internet
     pub media: InputFile,
@@ -117,7 +117,7 @@ pub struct InputMediaAudio {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parse_mode: Option<ParseMode>,
     /// List of special entities that appear in the caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
     /// Duration of the audio in seconds
@@ -134,7 +134,7 @@ pub struct InputMediaAudio {
 /// Represents a general file to be sent.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct InputMediaDocument {
-    /// File to send. Pass a file_id to send a file that exists on the Telegram
+    /// File to send. Pass a `file_id` to send a file that exists on the Telegram
     /// servers (recommended), pass an HTTP URL for Telegram to get a file
     /// from the Internet
     pub media: InputFile,
@@ -147,7 +147,7 @@ pub struct InputMediaDocument {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parse_mode: Option<ParseMode>,
     /// List of special entities that appear in the caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
     /// Disables automatic server-side content type detection for files uploaded

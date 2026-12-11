@@ -44,8 +44,8 @@ pub enum PassportElementError {
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct PassportElementErrorDataField {
     /// The section of the user's Telegram Passport which has the error,
-    /// one of “personal_details”, “passport”, “driver_license”,
-    /// “identity_card”, “internal_passport”, “address”
+    /// one of “`personal_details`”, “passport”, “`driver_license`”,
+    /// “`identity_card`”, “`internal_passport`”, “address”
     #[serde(rename = "type")]
     pub section_type: TelegramPassportElement,
     /// Name of the data field which has the error
@@ -62,8 +62,8 @@ pub struct PassportElementErrorDataField {
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct PassportElementErrorFrontSide {
     /// The section of the user's Telegram Passport which has the issue,
-    /// one of “passport”, “driver_license”, “identity_card”,
-    /// “internal_passport”
+    /// one of “passport”, “`driver_license`”, “`identity_card`”,
+    /// “`internal_passport`”
     #[serde(rename = "type")]
     pub section_type: TelegramPassportElement,
     /// Base64-encoded hash of the file with the front side of the document
@@ -78,7 +78,7 @@ pub struct PassportElementErrorFrontSide {
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct PassportElementErrorReverseSide {
     /// The section of the user's Telegram Passport which has the issue,
-    /// one of “driver_license”, “identity_card”
+    /// one of “`driver_license`”, “`identity_card`”
     #[serde(rename = "type")]
     pub section_type: TelegramPassportElement,
     /// Base64-encoded hash of the file with the reverse side of the document
@@ -92,8 +92,8 @@ pub struct PassportElementErrorReverseSide {
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct PassportElementErrorSelfie {
     /// The section of the user's Telegram Passport which has the issue,
-    /// one of “passport”, “driver_license”, “identity_card”,
-    /// “internal_passport”
+    /// one of “passport”, “`driver_license`”, “`identity_card`”,
+    /// “`internal_passport`”
     #[serde(rename = "type")]
     pub section_type: TelegramPassportElement,
     /// Base64-encoded hash of the file with the selfie
@@ -108,8 +108,8 @@ pub struct PassportElementErrorSelfie {
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct PassportElementErrorFile {
     /// The section of the user's Telegram Passport which has the issue
-    /// one of “utility_bill”, “bank_statement”, “rental_agreement”,
-    /// “passport_registration”, “temporary_registration”
+    /// one of “`utility_bill`”, “`bank_statement`”, “`rental_agreement`”,
+    /// “`passport_registration`”, “`temporary_registration`”
     #[serde(rename = "type")]
     pub section_type: TelegramPassportElement,
     /// Base64-encoded file hash
@@ -124,8 +124,8 @@ pub struct PassportElementErrorFile {
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct PassportElementErrorFiles {
     /// The section of the user's Telegram Passport which has the issue,
-    /// one of “utility_bill”, “bank_statement”, “rental_agreement”,
-    /// “passport_registration”, “temporary_registration”
+    /// one of “`utility_bill`”, “`bank_statement`”, “`rental_agreement`”,
+    /// “`passport_registration`”, “`temporary_registration`”
     #[serde(rename = "type")]
     pub section_type: TelegramPassportElement,
     /// List of base64-encoded file hashes
@@ -139,9 +139,9 @@ pub struct PassportElementErrorFiles {
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct PassportElementErrorTranslationFile {
     /// Type of element of the user's Telegram Passport which has the issue,
-    /// one of “passport”, “driver_license”, “identity_card”,
-    /// “internal_passport”, “utility_bill”, “bank_statement”,
-    /// “rental_agreement”, “passport_registration”, “temporary_registration”
+    /// one of “passport”, “`driver_license`”, “`identity_card`”,
+    /// “`internal_passport`”, “`utility_bill`”, “`bank_statement`”,
+    /// “`rental_agreement`”, “`passport_registration`”, “`temporary_registration`”
     #[serde(rename = "type")]
     pub section_type: TelegramPassportElement,
     /// Base64-encoded file hash
@@ -156,9 +156,9 @@ pub struct PassportElementErrorTranslationFile {
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct PassportElementErrorTranslationFiles {
     /// Type of element of the user's Telegram Passport which has the issue,
-    /// one of “passport”, “driver_license”, “identity_card”,
-    /// “internal_passport”, “utility_bill”, “bank_statement”,
-    /// “rental_agreement”, “passport_registration”, “temporary_registration”
+    /// one of “passport”, “`driver_license`”, “`identity_card`”,
+    /// “`internal_passport`”, “`utility_bill`”, “`bank_statement`”,
+    /// “`rental_agreement`”, “`passport_registration`”, “`temporary_registration`”
     #[serde(rename = "type")]
     pub section_type: TelegramPassportElement,
     /// List of base64-encoded file hashes

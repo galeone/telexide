@@ -57,12 +57,11 @@ pub fn encode_multipart_form_data(files: &[FormDataFile]) -> Result<Vec<u8>> {
     for file in files {
         write!(&mut data, "--{BOUNDARY}\r\n")?;
 
-        if file.file_name.is_some() {
+        if let Some(file_name) = &file.file_name {
             write!(
                 &mut data,
                 "Content-Disposition: form-data; name=\"{}\"; filename=\"{}\"\r\n",
-                file.name,
-                file.file_name.as_ref().unwrap()
+                file.name, file_name
             )?;
         } else {
             write!(
@@ -72,12 +71,8 @@ pub fn encode_multipart_form_data(files: &[FormDataFile]) -> Result<Vec<u8>> {
             )?;
         }
 
-        if file.media_type.is_some() {
-            write!(
-                &mut data,
-                "Content-Type: {}\r\n",
-                file.media_type.as_ref().unwrap()
-            )?;
+        if let Some(media_type) = &file.media_type {
+            write!(&mut data, "Content-Type: {media_type}\r\n")?;
         }
 
         write!(&mut data, "\r\n")?;

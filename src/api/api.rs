@@ -70,7 +70,7 @@ pub trait API: Sync {
     async fn get_updates(&self, data: GetUpdates) -> Result<Vec<Update>> {
         self.get(APIEndpoint::GetUpdates, Some(serde_json::to_value(data)?))
             .await?
-            .into()
+            .into_updates()
     }
 
     /// Use this method to specify a url and receive incoming updates via an
@@ -86,7 +86,7 @@ pub trait API: Sync {
     }
 
     /// Use this method to remove webhook integration if you decide to switch
-    /// back to using [API::get_updates]. Returns True on success.
+    /// back to using [`API::get_updates`]. Returns True on success.
     async fn delete_webhook(&self, data: DeleteWebhook) -> Result<bool> {
         self.get(
             APIEndpoint::DeleteWebhook,
@@ -97,7 +97,7 @@ pub trait API: Sync {
     }
 
     /// Use this method to get current webhook status. On success, returns a
-    /// [WebhookInfo] object. If the bot is using [API::get_updates], will
+    /// [WebhookInfo] object. If the bot is using [`API::get_updates`], will
     /// return a [WebhookInfo] object with the url field empty.
     async fn get_webhook_info(&self) -> Result<WebhookInfo> {
         self.get(APIEndpoint::GetWebhookInfo, None).await?.into()
@@ -180,10 +180,8 @@ pub trait API: Sync {
         if let InputFile::File(f) = &data.audio {
             files.push(f.clone());
         }
-        if data.thumb.is_some() {
-            if let InputFile::File(f) = data.thumb.as_ref().unwrap() {
-                files.push(f.clone());
-            }
+        if let Some(InputFile::File(f)) = &data.thumb {
+            files.push(f.clone());
         }
 
         self.post_file(
@@ -204,10 +202,8 @@ pub trait API: Sync {
             files.push(f.clone());
         }
 
-        if data.thumb.is_some() {
-            if let InputFile::File(f) = data.thumb.as_ref().unwrap() {
-                files.push(f.clone());
-            }
+        if let Some(InputFile::File(f)) = &data.thumb {
+            files.push(f.clone());
         }
 
         self.post_file(
@@ -229,10 +225,8 @@ pub trait API: Sync {
             files.push(f.clone());
         }
 
-        if data.thumb.is_some() {
-            if let InputFile::File(f) = data.thumb.as_ref().unwrap() {
-                files.push(f.clone());
-            }
+        if let Some(InputFile::File(f)) = &data.thumb {
+            files.push(f.clone());
         }
 
         self.post_file(
@@ -254,10 +248,8 @@ pub trait API: Sync {
             files.push(f.clone());
         }
 
-        if data.thumb.is_some() {
-            if let InputFile::File(f) = data.thumb.as_ref().unwrap() {
-                files.push(f.clone());
-            }
+        if let Some(InputFile::File(f)) = &data.thumb {
+            files.push(f.clone());
         }
 
         self.post_file(
@@ -299,10 +291,8 @@ pub trait API: Sync {
             files.push(f.clone());
         }
 
-        if data.thumb.is_some() {
-            if let InputFile::File(f) = data.thumb.as_ref().unwrap() {
-                files.push(f.clone());
-            }
+        if let Some(InputFile::File(f)) = &data.thumb {
+            files.push(f.clone());
         }
 
         self.post_file(
@@ -419,7 +409,7 @@ pub trait API: Sync {
     /// messages. If a message is a part of a message album, then it can be
     /// edited only to a photo or a video. Otherwise, message type can be
     /// changed arbitrarily. When inline message is edited, new file can't be
-    /// uploaded. Use previously uploaded file via its file_id or specify a
+    /// uploaded. Use previously uploaded file via its `file_id` or specify a
     /// URL. On success, if the edited message was sent by the bot, the
     /// edited [`Message`] is returned, otherwise True is returned.
     async fn edit_message_media(&self, data: EditMessageMedia) -> Result<TrueOrObject<Message>> {
@@ -462,11 +452,11 @@ pub trait API: Sync {
     /// - Bots can delete outgoing messages in private chats, groups, and
     ///   supergroups.
     /// - Bots can delete incoming messages in private chats.
-    /// - Bots granted can_post_messages permissions can delete outgoing
+    /// - Bots granted `can_post_messages` permissions can delete outgoing
     ///   messages in channels.
     /// - If the bot is an administrator of a group, it can delete any message
     ///   there.
-    /// - If the bot has can_delete_messages permission in a supergroup or a
+    /// - If the bot has `can_delete_messages` permission in a supergroup or a
     ///   channel, it can delete any message there.
     /// Returns True on success.
     async fn delete_message(&self, data: DeleteMessage) -> Result<bool> {
@@ -479,7 +469,7 @@ pub trait API: Sync {
     }
 
     /// Use this method to edit live location messages.
-    /// A location can be edited until its live_period expires or editing is
+    /// A location can be edited until its `live_period` expires or editing is
     /// explicitly disabled by a call to stopMessageLiveLocation.
     /// On success, if the edited message was sent by the bot, the edited
     /// [`Message`] is returned, otherwise True is returned.
@@ -496,7 +486,7 @@ pub trait API: Sync {
     }
 
     /// Use this method to stop updating a live location message before
-    /// live_period expires. On success, if the message was sent by the bot,
+    /// `live_period` expires. On success, if the message was sent by the bot,
     /// the sent [`Message`] is returned, otherwise True is returned.
     async fn stop_message_live_location(
         &self,
@@ -526,7 +516,7 @@ pub trait API: Sync {
 
     /// Use this method to get basic info about a file and prepare it for
     /// downloading. For the moment, bots can download files of up to 20MB
-    /// in size. On success, a [`File`] object is returned. The file can then be downloaded via the link `https://api.telegram.org/file/bot<token>/<file_path>`, where <file_path> is taken from the response.
+    /// in size. On success, a [`File`] object is returned. The file can then be downloaded via the link `https://api.telegram.org/file/bot<token>/<file_path>`, where <`file_path`> is taken from the response.
     /// It is guaranteed that the link will be valid for at least 1 hour. When
     /// the link expires, a new one can be requested by calling
     /// [`API::get_file`] again.
@@ -606,7 +596,7 @@ pub trait API: Sync {
 
     /// Use this method to set default chat permissions for all members.
     /// The bot must be an administrator in the group or a supergroup for this
-    /// to work and must have the can_restrict_members admin rights. Returns
+    /// to work and must have the `can_restrict_members` admin rights. Returns
     /// True on success.
     async fn set_chat_permissions(&self, data: SetChatPermissions) -> Result<bool> {
         self.post(
@@ -692,7 +682,7 @@ pub trait API: Sync {
                     "this endpoint only accepts files to be uploaded".to_owned(),
                 )
                 .into())
-            }
+            },
         }
 
         self.post_file(
@@ -742,8 +732,8 @@ pub trait API: Sync {
 
     /// Use this method to pin a message in a group, a supergroup, or a channel.
     /// The bot must be an administrator in the chat for this to work and must
-    /// have the ‘can_pin_messages’ admin right in the supergroup
-    /// or ‘can_edit_messages’ admin right in the channel. Returns True on
+    /// have the ‘`can_pin_messages`’ admin right in the supergroup
+    /// or ‘`can_edit_messages`’ admin right in the channel. Returns True on
     /// success.
     async fn pin_chat_message(&self, data: PinChatMessage) -> Result<bool> {
         self.post(
@@ -757,7 +747,7 @@ pub trait API: Sync {
     /// Use this method to remove a message from the list of pinned messages in
     /// a chat. If the chat is not a private chat, the bot must be an
     /// administrator in the chat for this to work and must have the
-    /// 'can_pin_messages' admin right in a supergroup or 'can_edit_messages'
+    /// '`can_pin_messages`' admin right in a supergroup or '`can_edit_messages`'
     /// admin right in a channel. Returns True on success.
     async fn unpin_chat_message(&self, data: UnpinChatMessage) -> Result<bool> {
         self.post(
@@ -770,8 +760,8 @@ pub trait API: Sync {
 
     /// Use this method to clear the list of pinned messages in a chat. If the
     /// chat is not a private chat, the bot must be an administrator in the
-    /// chat for this to work and must have the 'can_pin_messages' admin
-    /// right in a supergroup or 'can_edit_messages' admin right in a
+    /// chat for this to work and must have the '`can_pin_messages`' admin
+    /// right in a supergroup or '`can_edit_messages`' admin right in a
     /// channel. Returns True on success.
     async fn unpin_all_chat_messages(&self, data: UnpinAllChatMessages) -> Result<bool> {
         self.post(
@@ -841,7 +831,7 @@ pub trait API: Sync {
 
     /// Use this method to set a new group sticker set for a supergroup.
     /// The bot must be an administrator in the chat for this to work and must
-    /// have the appropriate admin rights. Use the field can_set_sticker_set
+    /// have the appropriate admin rights. Use the field `can_set_sticker_set`
     /// optionally returned in [`API::get_chat`] requests to check if the bot
     /// can use this method. Returns True on success.
     async fn set_chat_sticker_set(&self, data: SetChatStickerSet) -> Result<bool> {
@@ -855,7 +845,7 @@ pub trait API: Sync {
 
     /// Use this method to delete a group sticker set from a supergroup.
     /// The bot must be an administrator in the chat for this to work and must
-    /// have the appropriate admin rights. Use the field can_set_sticker_set
+    /// have the appropriate admin rights. Use the field `can_set_sticker_set`
     /// optionally returned in [`API::get_chat`] requests to check if the bot
     /// can use this method. Returns True on success.
     async fn delete_chat_sticker_set(&self, data: DeleteChatStickerSet) -> Result<bool> {
@@ -898,7 +888,7 @@ pub trait API: Sync {
         }
     }
 
-    /// Use this method to get a sticker set. On success, a [StickerSet] object
+    /// Use this method to get a sticker set. On success, a [`StickerSet`] object
     /// is returned.
     async fn get_sticker_set(&self, data: GetStickerSet) -> Result<StickerSet> {
         self.post(
@@ -931,7 +921,7 @@ pub trait API: Sync {
 
     /// Use this method to create a new sticker set owned by a user.
     /// The bot will be able to edit the sticker set thus created.
-    /// You must use exactly one of the fields png_sticker or tgs_sticker.
+    /// You must use exactly one of the fields `png_sticker` or `tgs_sticker`.
     /// Returns True on success.
     async fn create_new_sticker_set(&self, data: CreateNewStickerSet) -> Result<bool> {
         if (data.png_sticker.is_some() && data.tgs_sticker.is_some())
@@ -945,21 +935,19 @@ pub trait API: Sync {
 
         let mut files = Vec::new();
 
-        if data.png_sticker.is_some() {
-            if let InputFile::File(f) = data.png_sticker.as_ref().unwrap() {
-                files.push(f.clone());
-            }
+        if let Some(InputFile::File(f)) = &data.png_sticker {
+            files.push(f.clone());
         }
 
-        if data.tgs_sticker.is_some() {
-            match data.tgs_sticker.as_ref().unwrap() {
+        if let Some(tgs_sticker) = &data.tgs_sticker {
+            match tgs_sticker {
                 InputFile::File(f) => files.push(f.clone()),
                 InputFile::String(_) => {
                     return Err(TelegramError::InvalidArgument(
                         "tgs_sticker only accepts files, not urls/ids".to_owned(),
                     )
                     .into())
-                }
+                },
             }
         }
 
@@ -973,7 +961,7 @@ pub trait API: Sync {
     }
 
     /// Use this method to add a new sticker to a set created by the bot.
-    /// You must use exactly one of the fields png_sticker or tgs_sticker.
+    /// You must use exactly one of the fields `png_sticker` or `tgs_sticker`.
     /// Animated stickers can be added to animated sticker sets and only to
     /// them. Animated sticker sets can have up to 50 stickers. Static
     /// sticker sets can have up to 120 stickers. Returns True on success.
@@ -989,21 +977,19 @@ pub trait API: Sync {
 
         let mut files = Vec::new();
 
-        if data.png_sticker.is_some() {
-            if let InputFile::File(f) = data.png_sticker.as_ref().unwrap() {
-                files.push(f.clone());
-            }
+        if let Some(InputFile::File(f)) = &data.png_sticker {
+            files.push(f.clone());
         }
 
-        if data.tgs_sticker.is_some() {
-            match data.tgs_sticker.as_ref().unwrap() {
+        if let Some(tgs_sticker) = &data.tgs_sticker {
+            match tgs_sticker {
                 InputFile::File(f) => files.push(f.clone()),
                 InputFile::String(_) => {
                     return Err(TelegramError::InvalidArgument(
                         "tgs_sticker only accepts files, not urls/ids.".to_owned(),
                     )
                     .into())
-                }
+                },
             }
         }
 
@@ -1088,8 +1074,8 @@ pub trait API: Sync {
     }
 
     /// If you sent an invoice requesting a shipping address and the parameter
-    /// is_flexible was specified, the Bot API will send an [Update] with a
-    /// shipping_query field to the bot. Use this method to reply to
+    /// `is_flexible` was specified, the Bot API will send an [Update] with a
+    /// `shipping_query` field to the bot. Use this method to reply to
     /// shipping queries. On success, True is returned.
     async fn answer_shipping_query(&self, data: AnswerShippingQuery) -> Result<bool> {
         self.post(
@@ -1102,7 +1088,7 @@ pub trait API: Sync {
 
     /// Once the user has confirmed their payment and shipping details, the Bot
     /// API sends the final confirmation in the form of an [Update] with the
-    /// field pre_checkout_query. Use this method to respond to such
+    /// field `pre_checkout_query`. Use this method to respond to such
     /// pre-checkout queries. On success, True is returned.
     /// **Note:** The Bot API must receive an answer within 10 seconds after the
     /// pre-checkout query was sent.
@@ -1136,7 +1122,7 @@ pub trait API: Sync {
 
     /// Use this method to get data for high score tables. Will return the score
     /// of the specified user and several of his neighbors in a game.
-    /// On success, returns a Vec of [GameHighScore] objects.
+    /// On success, returns a Vec of [`GameHighScore`] objects.
     async fn get_game_high_scores(&self, data: GetGameHighScores) -> Result<Vec<GameHighScore>> {
         self.post(
             APIEndpoint::GetGameHighScores,

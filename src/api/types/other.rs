@@ -54,9 +54,9 @@ pub struct AnswerCallbackQuery {
     /// URL that will be opened by the user's client. If you have created a Game
     /// and accepted the conditions via @Botfather, specify the URL that
     /// opens your game – note that this will only work if the query comes from
-    /// a callback_game button.
+    /// a `callback_game` button.
     ///
-    /// Otherwise, you may use links like t.me/your_bot?start=XXXX that open
+    /// Otherwise, you may use links like `t.me/your_bot?start=XXXX` that open
     /// your bot with a parameter.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -86,9 +86,7 @@ pub enum InputFile {
 
 impl InputFile {
     pub fn new_file(file: &mut File, file_name: &str) -> Result<Self> {
-        Ok(Self::File(FormDataFile::new_from_file(
-            file, file_name,
-        )?))
+        Ok(Self::File(FormDataFile::new_from_file(file, file_name)?))
     }
 
     pub fn new(string: &str) -> Self {
@@ -137,7 +135,7 @@ impl Serialize for InputFile {
             Self::String(ref c) => serializer.serialize_str(c),
             Self::File(ref c) => serializer.serialize_str(&format!(
                 "attach://{}",
-                &c.file_name
+                c.file_name
                     .as_ref()
                     .ok_or_else(|| serde::ser::Error::custom(
                         "file name doesn't exist for the InputFile file"

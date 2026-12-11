@@ -12,12 +12,16 @@ pub fn deserialize<'de, D>(deserializer: D) -> Result<DateTime<Utc>, D::Error>
 where
     D: Deserializer<'de>,
 {
-    Ok(Utc.timestamp_opt(i64::deserialize(deserializer)?, 0).unwrap())
+    Ok(Utc
+        .timestamp_opt(i64::deserialize(deserializer)?, 0)
+        .unwrap())
 }
 
 pub mod optional {
     use super::*;
 
+    // NOTE: serde's `with` attribute requires this exact signature
+    #[allow(clippy::ref_option)]
     pub fn serialize<S>(date: &Option<DateTime<Utc>>, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: Serializer,
@@ -32,6 +36,9 @@ pub mod optional {
     where
         D: Deserializer<'de>,
     {
-        Ok(Some(Utc.timestamp_opt(i64::deserialize(deserializer)?, 0).unwrap()))
+        Ok(Some(
+            Utc.timestamp_opt(i64::deserialize(deserializer)?, 0)
+                .unwrap(),
+        ))
     }
 }

@@ -25,7 +25,7 @@ pub struct EditMessageText {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parse_mode: Option<ParseMode>,
     /// List of special entities that appear in message text, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub entities: Option<Vec<MessageEntity>>,
     /// Disables link previews for links in this message
@@ -87,7 +87,7 @@ pub struct EditMessageCaption {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parse_mode: Option<ParseMode>,
     /// List of special entities that appear in the caption, which can be
-    /// specified instead of parse_mode
+    /// specified instead of `parse_mode`
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption_entities: Option<Vec<MessageEntity>>,
     /// Inline keyboard

@@ -40,7 +40,7 @@ pub struct InlineKeyboardButton {
     ///
     /// **Note:** This offers an easy way for users to start using your bot in
     /// inline mode when they are currently in a private chat with it.
-    /// Especially useful when combined with switch_pm… actions – in this case
+    /// Especially useful when combined with `switch_pm`… actions – in this case
     /// the user will be automatically returned to the chat they switched
     /// from, skipping the chat selection screen.
     ///
@@ -98,7 +98,7 @@ pub struct ReplyKeyboardMarkup {
     /// Use this parameter if you want to show the keyboard to specific users
     /// only. Targets: 1) users that are @mentioned in the text of the
     /// [`Message`] object; 2) if the bot's message is a reply (has
-    /// reply_to_message_id), sender of the original message.
+    /// `reply_to_message_id`), sender of the original message.
     ///
     /// Example: A user requests to change the bot‘s language,
     /// bot replies to the request with akeyboard to select the new language.
@@ -118,7 +118,7 @@ pub struct ReplyKeyboardMarkup {
 pub struct ReplyKeyboardRemove {
     /// Requests clients to remove the custom keyboard (user will not be able to
     /// summon this keyboard; if you want to hide the keyboard from sight
-    /// but keep it accessible, use one_time_keyboard in
+    /// but keep it accessible, use `one_time_keyboard` in
     /// [`ReplyKeyboardMarkup`])
     ///
     /// **warning:** this field always has to be true
@@ -126,7 +126,7 @@ pub struct ReplyKeyboardRemove {
     /// Use this parameter if you want to remove the keyboard for specific users
     /// only. Targets: 1) users that are @mentioned in the text of the
     /// [`Message`] object; 2) if the bot's message is a reply (has
-    /// reply_to_message_id), sender of the original message.
+    /// `reply_to_message_id`), sender of the original message.
     ///
     /// Example: A user votes in a poll, bot returns confirmation message in
     /// reply to the vote and removes the keyboard for that user, while
@@ -160,7 +160,7 @@ pub struct ForceReply {
     /// Optional. Use this parameter if you want to force reply from specific
     /// users only. Targets: 1) users that are @mentioned in the text of the
     /// [`Message`] object; 2) if the bot's message is a reply (has
-    /// reply_to_message_id), sender of the original message.
+    /// `reply_to_message_id`), sender of the original message.
     ///
     /// [`Message`]: ../model/struct.Message.html
     #[serde(default)]
